@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="עיצוב הל׳ בתלת־ממד עם שליטה בצורה, בחומר ובתאורה">
+<meta name="theme-color" content="#f5f4f1">
+<title>ל׳ בתלת־ממד</title>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<div class="workspace">
+  <aside class="panel" aria-label="בקרי עיצוב">
+    <header class="panel-header"><h1>ל׳ בתלת־ממד</h1><button class="reset" id="reset" type="button">איפוס</button></header>
+    <section aria-labelledby="shape-title">
+      <h2 id="shape-title">צורה</h2>
+      <div class="control"><label for="width">רוחב</label><output for="width"></output><input id="width" type="range" min="55" max="150" value="100" dir="ltr"></div>
+      <div class="control"><label for="height">גובה</label><output for="height"></output><input id="height" type="range" min="55" max="145" value="100" dir="ltr"></div>
+      <div class="control"><label for="depth">עומק</label><output for="depth"></output><input id="depth" type="range" min="5" max="95" value="34" dir="ltr"></div>
+    </section>
+    <section aria-labelledby="light-title">
+      <h2 id="light-title">תאורה</h2>
+      <div class="control"><label for="azimuth">כיוון אופקי</label><output for="azimuth"></output><input id="azimuth" type="range" min="-180" max="180" value="23" dir="ltr"></div>
+      <div class="control"><label for="elevation">גובה מקור האור</label><output for="elevation"></output><input id="elevation" type="range" min="-80" max="85" value="39" dir="ltr"></div>
+      <div class="control"><label for="intensity">עוצמה</label><output for="intensity"></output><input id="intensity" type="range" min="0" max="160" value="105" dir="ltr"></div>
+    </section>
+    <section aria-labelledby="material-title">
+      <h2 id="material-title">גימור</h2>
+      <div class="segments" aria-label="חומר">
+        <button type="button" data-material="0" aria-pressed="true">מבריק</button>
+        <button type="button" data-material="1" aria-pressed="false">מט</button>
+        <button type="button" data-material="2" aria-pressed="false">כרום</button>
+      </div>
+      <div class="color-control">
+        <label for="glyph-color">צבע האות</label>
+        <div class="color-options" aria-label="צבעים מוכנים">
+          <button type="button" data-color="#f5ea58" aria-label="צהוב" aria-pressed="true"></button>
+          <button type="button" data-color="#f4a8bc" aria-label="ורוד" aria-pressed="false"></button>
+          <button type="button" data-color="#83bbed" aria-label="תכלת" aria-pressed="false"></button>
+          <button type="button" data-color="#262625" aria-label="שחור" aria-pressed="false"></button>
+          <input id="glyph-color" type="color" value="#f5ea58" title="בחירת צבע מותאם">
+        </div>
+      </div>
+      <div class="control"><label for="gloss">ברק</label><output for="gloss"></output><input id="gloss" type="range" min="0" max="100" value="55" dir="ltr"></div>
+      <div class="control"><label for="grain">גרעיניות</label><output for="grain"></output><input id="grain" type="range" min="0" max="100" value="23" dir="ltr"></div>
+    </section>
+    <button class="export" type="button" id="export">שמירת תמונה <span dir="ltr">PNG</span></button>
+    <div id="status" role="status" class="sr-only"></div>
+  </aside>
+  <main class="stage" data-scene="landscape" aria-label="תצוגת האות">
+    <canvas tabindex="0" id="scene" aria-label="האות ל׳ בתלת־ממד. גררו בעכבר או באצבע, או השתמשו במקשי החצים לסיבוב. השתמשו בפלוס ומינוס לזום." aria-describedby="hint"></canvas>
+    <svg width="0" height="0" aria-hidden="true" class="source" viewBox="0 0 1080 1350"><path id="outline" d="M329.4,680.4v-254.2c2.9-58.1,71.9-104.6,157.6-105.3h263.6v71.9c0,20.3-24,36.3-53,36.3h-209.1c-8,.7-16,.7-23.2.7-50.8,0-94.4,0-94.4,44.3v48.7h379.8v352.9h-.7c-2.2,85-71.9,153.2-157.6,153.2h-259l53.7-158.3h169c90.1-2.9,193.2-27.6,177.9-190.3h-404.5Z"/></svg>
+    <div class="stage-top">
+      <div class="view-tools">
+        <button type="button" id="front">מבט קדמי</button>
+        <button type="button" id="spin" aria-pressed="false">סיבוב אוטומטי</button>
+      </div>
+      <div class="swatches" aria-label="צבע רקע">
+        <button type="button" data-background="landscape" aria-label="רקע נוף" aria-pressed="true"></button>
+        <button type="button" data-background="paper" aria-label="רקע לבן" aria-pressed="false"></button>
+        <button type="button" data-background="gray" aria-label="רקע אפור" aria-pressed="false"></button>
+        <button type="button" data-background="ink" aria-label="רקע כהה" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="stage-bottom">
+      <p id="hint">גרירה לסיבוב · גלילה או צביטה לזום</p>
+      <div class="zoom" dir="ltr" aria-label="זום">
+        <button id="zoom-out" type="button" aria-label="הקטנה">−</button>
+        <button id="zoom-reset" type="button" aria-label="איפוס הזום">100%</button>
+        <button id="zoom-in" type="button" aria-label="הגדלה">+</button>
+      </div>
+    </div>
+    <p id="error" hidden role="alert"></p>
+  </main>
+</div>
+</body>
+</html>
